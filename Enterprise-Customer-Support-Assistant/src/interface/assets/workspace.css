@@ -1,0 +1,55 @@
+.atlas-hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 220px;
+  padding: 36px clamp(22px, 4vw, 48px);
+  border: 1px solid #344f43;
+  border-radius: 18px;
+  color: #f4faee;
+  background: radial-gradient(ellipse at 88% 45%, #294534, #10221c 47%, #101c19 75%);
+}
+.atlas-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 52%;
+  z-index: -2;
+  background: radial-gradient(#577664 0.8px, transparent 0.9px) 0 0 / 16px 16px;
+  opacity: 0.42;
+}
+.atlas-hero img {
+  position: absolute;
+  right: -1%;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 115%;
+  width: 43%;
+  object-fit: contain;
+  z-index: -1;
+}
+.atlas-hero .atlas-label {
+  color: #bef0a4;
+  font: 600 0.69rem/1.55 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.atlas-hero h1 {
+  color: #f4faee;
+  font: 650 clamp(2.4rem, 5.5vw, 4.6rem)/1.06 system-ui, sans-serif;
+  letter-spacing: -0.065em;
+  margin: 0.45rem 0 0.85rem;
+  padding: 0;
+}
+.atlas-hero p { color: #c7d6cb; max-width: 55%; margin: 0; line-height: 1.55; }
+[data-testid="stMainBlockContainer"] { max-width: 1120px; }
+[data-testid="stChatMessage"] { border: 1px solid color-mix(in srgb, currentColor 17%, transparent); border-radius: 14px; }
+[data-testid="stChatInput"]:focus-within { outline: 2px solid var(--st-primary-color, #779c66); outline-offset: 2px; }
+@media (max-width: 650px) {
+  .atlas-hero { min-height: 186px; padding: 22px 18px; }
+  .atlas-hero .atlas-label { max-width: 65%; font-size: 0.61rem; }
+  .atlas-hero img { width: 36%; right: -3%; }
+  .atlas-hero p { max-width: 66%; font-size: 0.87rem; }
+}
